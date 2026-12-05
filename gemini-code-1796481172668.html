@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحدي الأرقام الذكي</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1.1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-sizing: border-box;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+      margin-top: 0.25rem;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .restart-btn {
+      background: #059669;
+      margin-top: 0.75rem;
+    }
+    .restart-btn:hover {
+      background: #047857;
+    }
+    #message {
+      margin-top: 1rem;
+      font-weight: 600;
+      min-height: 1.5rem;
+    }
+    #attempts {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎯 تحدي الأرقام الذكي</h1>
+    <p>خمّن رقماً صحيحاً بين <strong>1</strong> و <strong>50</strong> خلال <strong>7</strong> محاولات.</p>
+    <input type="number" id="guessInput" min="1" max="50" placeholder="أدخل رقمك هنا" />
+    <button id="checkBtn" onclick="checkGuess()">تحقق من التخمين</button>
+    <div id="message"></div>
+    <div id="attempts">المحاولة: 0 / 7</div>
+    <button class="restart-btn" onclick="startGame()">لعبة جديدة</button>
+  </div>
+
+  <script>
+    let secretNumber;
+    let attempts;
+    const maxAttempts = 7;
+    let gameOver;
+
+    function startGame() {
+      secretNumber = Math.floor(Math.random() * 50) + 1;
+      attempts = 0;
+      gameOver = false;
+      document.getElementById("guessInput").value = "";
+      document.getElementById("guessInput").disabled = false;
+      document.getElementById("checkBtn").disabled = false;
+      document.getElementById("message").textContent = "";
+      document.getElementById("attempts").textContent = `المحاولة: 0 / ${maxAttempts}`;
+    }
+
+    function checkGuess() {
+      if (gameOver) return;
+
+      const inputEl = document.getElementById("guessInput");
+      const msgEl = document.getElementById("message");
+      const attemptsEl = document.getElementById("attempts");
+      const guess = Number(inputEl.value);
+
+      if (!Number.isInteger(guess) || guess < 1 || guess > 50) {
+        msgEl.textContent = "⚠️ الرجاء إدخال رقم صحيح بين 1 و 50.";
+        return;
+      }
+
+      attempts++;
+      attemptsEl.textContent = `المحاولة: ${attempts} / ${maxAttempts}`;
+
+      if (guess < secretNumber) {
+        msgEl.textContent = "📉 الرقم السري أكبر من تخمينك.";
+      } else if (guess > secretNumber) {
+        msgEl.textContent = "📈 الرقم السري أصغر من تخمينك.";
+      } else {
+        msgEl.textContent = `🎉 أحسنت! خمّنت الرقم (${secretNumber}) في ${attempts} محاولات.`;
+        endGame();
+        return;
+      }
+
+      if (attempts >= maxAttempts) {
+        msgEl.textContent = `❌ انتهت المحاولات. الرقم السري هو ${secretNumber}.`;
+        endGame();
+      }
+
+      inputEl.value = "";
+      inputEl.focus();
+    }
+
+    function endGame() {
+      gameOver = true;
+      document.getElementById("guessInput").disabled = true;
+      document.getElementById("checkBtn").disabled = true;
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
