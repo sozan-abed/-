@@ -1,0 +1,36 @@
+import random
+
+def number_guessing_game():
+    print("=========================================")
+    print("   أهلاً بك في لعبة تخمين الأرقام! 🎯   ")
+    print("=========================================")
+    
+    # اختيار رقم عشوائي بين 1 و 50
+    secret_number = random.randint(1, 50)
+    attempts = 0
+    max_attempts = 7
+
+    print(f"لقد اخترتُ رقماً بين 1 و 50. لديك {max_attempts} محاولات لتخمينه!")
+
+    while attempts < max_attempts:
+        try:
+            guess = int(input(f"\nالمحاولة ({attempts + 1}/{max_attempts}) - أدخل تخمينك: "))
+            attempts += 1
+
+            # التحقق من التخمين باستخدام الجمل الشرطية
+            if guess < secret_number:
+                print("📉 الرقم السري أكبر من تخمينك! حاول مرة أخرى.")
+            elif guess > secret_number:
+                print("📈 الرقم السري أصغر من تخمينك! حاول مرة أخرى.")
+            else:
+                print(f"\n🎉 أحسنت! لقد خمّنت الرقم الصحيح ({secret_number}) في {attempts} محاولات!")
+                return
+
+        except ValueError:
+            print("⚠️ الرجاء إدخال رقم صحيح فقط!")
+
+    print(f"\n❌ انتهت محاولاتك! الرقم السري كان: {secret_number}. حظاً أوفر في المرة القادمة.")
+
+# تشغيل اللعبة
+if __name__ == "__main__":
+    number_guessing_game()
